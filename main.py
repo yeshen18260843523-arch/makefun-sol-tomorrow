@@ -8,8 +8,8 @@ Falls back to ./entry.txt when /output does not exist (local runs).
 import os
 
 SENTENCE = (
-    "SOL fades to $59.20 tomorrow — a second rejection at $63.30 with "
-    "short-covering already spent leaves late longs unwinding into the $58.60 retest."
+    "SOL fades to $59.20 tomorrow — a second rejection at $63.30 "
+    "leaves spent short-covering with no bid underneath."
 )
 
 
@@ -19,7 +19,11 @@ def validate(sentence: str) -> None:
         raise ValueError(f"sentence length {len(sentence)} out of range 1-160")
     if "\n" in sentence or "\r" in sentence:
         raise ValueError("entry must be a single line")
-    if "\t" in sentence or "  " in sentence:
+    if "$" not in sentence:
+        raise ValueError("entry must contain a $ price token")
+    if "tomorrow" not in sentence.lower():
+        raise ValueError('entry must contain the word "tomorrow"')
+    if "  " in sentence or "\t" in sentence:
         raise ValueError("entry must use single spaces only")
     if len(sentence.encode("utf-8")) > 160 * 4:
         raise ValueError("entry UTF-8 byte length out of range")
