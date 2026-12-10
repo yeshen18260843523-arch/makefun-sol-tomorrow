@@ -8,8 +8,8 @@ Falls back to ./entry.txt when /output does not exist (local runs).
 import os
 
 SENTENCE = (
-    "SOL punches through $63.30 to $65 tomorrow — a 6% oversold bounce "
-    "off a triple-defended $58.60 floor squeezes shorts who chased the weekly flush."
+    "SOL fades to $59.20 tomorrow — a second rejection at $63.30 with "
+    "short-covering already spent leaves late longs unwinding into the $58.60 retest."
 )
 
 
@@ -19,6 +19,10 @@ def validate(sentence: str) -> None:
         raise ValueError(f"sentence length {len(sentence)} out of range 1-160")
     if "\n" in sentence or "\r" in sentence:
         raise ValueError("entry must be a single line")
+    if "\t" in sentence or "  " in sentence:
+        raise ValueError("entry must use single spaces only")
+    if len(sentence.encode("utf-8")) > 160 * 4:
+        raise ValueError("entry UTF-8 byte length out of range")
     if sentence.strip() != sentence:
         raise ValueError("entry must not have leading or trailing whitespace")
     if sentence[-1] not in ".!?":
